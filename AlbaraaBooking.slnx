@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AlbaraaBooking.API/AlbaraaBooking.API.csproj" />
+  <Project Path="AlbaraaBooking.Domain/AlbaraaBooking.Domain.csproj" />
+  <Project Path="AlbaraaBooking.Infrastructure/AlbaraaBooking.Infrastructure.csproj" />
+  <Project Path="AlbaraaBooking.Tests/AlbaraaBooking.Tests.csproj" />
+</Solution>

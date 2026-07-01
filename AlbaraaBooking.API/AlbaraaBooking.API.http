@@ -1,0 +1,6 @@
+@AlbaraaBooking.API_HostAddress = http://localhost:5208
+
+GET {{AlbaraaBooking.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
