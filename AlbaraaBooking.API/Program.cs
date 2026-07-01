@@ -1,3 +1,4 @@
+using AlbaraaBooking.API.Bookings;
 using AlbaraaBooking.Infrastructure;
 using AlbaraaBooking.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -5,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<BookingService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
