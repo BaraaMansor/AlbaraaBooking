@@ -9,6 +9,11 @@ public interface IBookingRepository
     Task<Booking?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Returns a page of bookings for a resource, filtered and sorted per the query.
+    /// </summary>
+    Task<PagedResult<Booking>> QueryAsync(BookingQuery query, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Returns the active bookings on a resource whose window overlaps the given one.
     /// Cancelled bookings are ignored so a freed slot can be rebooked.
     /// </summary>

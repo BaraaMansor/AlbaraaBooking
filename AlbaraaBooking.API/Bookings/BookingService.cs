@@ -70,4 +70,29 @@ public class BookingService
     {
         return _repository.GetByIdAsync(id, cancellationToken);
     }
+
+    private const int MaxPageSize = 200;
+
+    public Task<PagedResult<Booking>> GetForResourceAsync(
+        string resourceId,
+        GetBookingsQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        // Clamp paging so a client cannot ask for page 0 or an unbounded page.
+        var page = query.Page < 1 ? 1 : query.Page;
+        var pageSize = Math.Clamp(query.PageSize, 1, MaxPageSize);
+
+        var domainQuery = new BookingQuery
+        {
+            ResourceId = resourceId,
+            From = query.From,
+            To = query.To,
+            IncludeCancelled = query.IncludeCancelled,
+            SortDescending = query.SortDescending,
+            Page = page,
+            PageSize = pageSize
+        };
+
+        return _repository.QueryAsync(domainQuery, cancellationToken);
+    }
 }

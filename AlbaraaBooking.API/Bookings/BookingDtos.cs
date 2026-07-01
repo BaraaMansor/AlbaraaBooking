@@ -23,6 +23,24 @@ public record CreateBookingRequest
 }
 
 /// <summary>
+/// Query-string filters for listing a resource's bookings.
+/// </summary>
+public record GetBookingsQuery
+{
+    public DateTime? From { get; init; }
+    public DateTime? To { get; init; }
+    public bool IncludeCancelled { get; init; }
+    public bool SortDescending { get; init; }
+    public int Page { get; init; } = 1;
+    public int PageSize { get; init; } = 50;
+}
+
+/// <summary>
+/// One page of bookings plus the totals needed to paginate.
+/// </summary>
+public record PagedResponse<T>(IReadOnlyList<T> Items, int TotalCount, int Page, int PageSize);
+
+/// <summary>
 /// Booking as returned to clients.
 /// </summary>
 public record BookingResponse

@@ -17,6 +17,37 @@ public class EfBookingRepository : IBookingRepository
         return _db.Bookings.FirstOrDefaultAsync(b => b.Id == id, cancellationToken);
     }
 
+    public async Task<PagedResult<Booking>> QueryAsync(
+        BookingQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        var bookings = _db.Bookings
+            .Where(b => b.ResourceId == query.ResourceId);
+
+        if (!query.IncludeCancelled)
+            bookings = bookings.Where(b => b.Status == BookingStatus.Active);
+
+        // Include any booking that overlaps the [From, To) window.
+        if (query.From is { } from)
+            bookings = bookings.Where(b => b.EndDateTime > from);
+
+        if (query.To is { } to)
+            bookings = bookings.Where(b => b.StartDateTime < to);
+
+        var totalCount = await bookings.CountAsync(cancellationToken);
+
+        bookings = query.SortDescending
+            ? bookings.OrderByDescending(b => b.StartDateTime)
+            : bookings.OrderBy(b => b.StartDateTime);
+
+        var items = await bookings
+            .Skip((query.Page - 1) * query.PageSize)
+            .Take(query.PageSize)
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<Booking>(items, totalCount, query.Page, query.PageSize);
+    }
+
     public async Task<IReadOnlyList<Booking>> GetActiveOverlappingAsync(
         string resourceId,
         DateTime startDateTime,
