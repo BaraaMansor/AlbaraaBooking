@@ -1,0 +1,9 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Audit the packages we choose directly. Transitive advisories in the .NET
+         runtime packages are outside our control and would otherwise add noise. -->
+    <NuGetAuditMode>direct</NuGetAuditMode>
+  </PropertyGroup>
+
+</Project>
