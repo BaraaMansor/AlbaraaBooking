@@ -18,6 +18,8 @@ public class Booking
 
     public DateTime CreatedAt { get; private set; }
 
+    public DateTime? CancelledAt { get; private set; }
+
     /// <summary>Parameterless ctor for EF Core materialization.</summary>
     private Booking() { }
 
@@ -56,6 +58,19 @@ public class Booking
     }
 
     public bool IsActive => Status == BookingStatus.Active;
+
+    /// <summary>
+    /// Soft-cancels the booking. Cancelling an already cancelled booking is a no-op,
+    /// so the operation is safe to retry.
+    /// </summary>
+    public void Cancel(DateTime nowUtc)
+    {
+        if (Status == BookingStatus.Cancelled)
+            return;
+
+        Status = BookingStatus.Cancelled;
+        CancelledAt = ToUtc(nowUtc);
+    }
 
     /// <summary>
     /// Normalizes any incoming DateTime to UTC. Unspecified kinds are

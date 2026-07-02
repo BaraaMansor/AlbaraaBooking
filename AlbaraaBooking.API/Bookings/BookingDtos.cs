@@ -52,6 +52,7 @@ public record BookingResponse
     public DateTime EndDateTime { get; init; }
     public string Status { get; init; } = string.Empty;
     public DateTime CreatedAt { get; init; }
+    public DateTime? CancelledAt { get; init; }
 
     public static BookingResponse From(Booking booking) => new()
     {
@@ -61,6 +62,7 @@ public record BookingResponse
         StartDateTime = booking.StartDateTime,
         EndDateTime = booking.EndDateTime,
         Status = booking.Status.ToString(),
-        CreatedAt = booking.CreatedAt
+        CreatedAt = booking.CreatedAt,
+        CancelledAt = booking.CancelledAt
     };
 }

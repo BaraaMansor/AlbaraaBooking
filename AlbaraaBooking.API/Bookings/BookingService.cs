@@ -71,6 +71,21 @@ public class BookingService
         return _repository.GetByIdAsync(id, cancellationToken);
     }
 
+    /// <summary>
+    /// Soft-cancels a booking. Returns false when no booking with that id exists.
+    /// Cancelling an already cancelled booking succeeds (no-op).
+    /// </summary>
+    public async Task<bool> CancelAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        var booking = await _repository.GetByIdAsync(id, cancellationToken);
+        if (booking is null)
+            return false;
+
+        booking.Cancel(DateTime.UtcNow);
+        await _repository.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
     private const int MaxPageSize = 200;
 
     public Task<PagedResult<Booking>> GetForResourceAsync(

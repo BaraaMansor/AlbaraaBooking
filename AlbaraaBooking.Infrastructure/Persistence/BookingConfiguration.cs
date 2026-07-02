@@ -26,9 +26,14 @@ public class BookingConfiguration : IEntityTypeConfiguration<Booking>
             v => v,
             v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
 
+        var nullableUtc = new ValueConverter<DateTime?, DateTime?>(
+            v => v,
+            v => v.HasValue ? DateTime.SpecifyKind(v.Value, DateTimeKind.Utc) : v);
+
         builder.Property(b => b.StartDateTime).HasConversion(utc);
         builder.Property(b => b.EndDateTime).HasConversion(utc);
         builder.Property(b => b.CreatedAt).HasConversion(utc);
+        builder.Property(b => b.CancelledAt).HasConversion(nullableUtc);
 
         builder.Property(b => b.Status)
             .HasConversion<string>()

@@ -43,4 +43,13 @@ public class BookingsController : ControllerBase
         var booking = await _service.GetByIdAsync(id, cancellationToken);
         return booking is null ? NotFound() : Ok(BookingResponse.From(booking));
     }
+
+    [HttpPost("{id:guid}/cancel")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Cancel(Guid id, CancellationToken cancellationToken)
+    {
+        var cancelled = await _service.CancelAsync(id, cancellationToken);
+        return cancelled ? NoContent() : NotFound();
+    }
 }
