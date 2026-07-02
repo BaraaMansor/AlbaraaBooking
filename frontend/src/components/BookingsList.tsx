@@ -103,12 +103,12 @@ export function BookingsList({
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
           <input
             type="checkbox"
             checked={includeCancelled}
             onChange={(e) => setIncludeCancelled(e.target.checked)}
-            className="size-4 accent-primary"
+            className="size-4 cursor-pointer accent-primary"
           />
           Show cancelled
         </label>
