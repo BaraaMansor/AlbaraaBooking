@@ -1,8 +1,17 @@
+import { useState } from "react"
 import { CalendarClock } from "lucide-react"
 
+import { CreateBookingForm } from "@/components/CreateBookingForm"
 import { Toaster } from "@/components/ui/sonner"
 
 function App() {
+  const [resourceId, setResourceId] = useState("room-1")
+  const [, setRefreshKey] = useState(0)
+
+  function refresh() {
+    setRefreshKey((k) => k + 1)
+  }
+
   return (
     <div className="min-h-screen bg-muted/30">
       <header className="border-b bg-background">
@@ -12,10 +21,12 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8">
-        <p className="text-muted-foreground text-sm">
-          Reserve shared resources without double-booking.
-        </p>
+      <main className="mx-auto grid max-w-5xl gap-6 px-4 py-8">
+        <CreateBookingForm
+          resourceId={resourceId}
+          onResourceIdChange={setResourceId}
+          onCreated={refresh}
+        />
       </main>
 
       <Toaster />
