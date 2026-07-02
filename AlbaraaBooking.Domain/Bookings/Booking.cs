@@ -20,6 +20,10 @@ public class Booking
 
     public DateTime? CancelledAt { get; private set; }
 
+    // Optimistic-concurrency token. SQLite has no native rowversion, so we manage
+    // an integer that is bumped on every change and checked on update.
+    public int Version { get; private set; }
+
     /// <summary>Parameterless ctor for EF Core materialization.</summary>
     private Booking() { }
 
@@ -70,6 +74,7 @@ public class Booking
 
         Status = BookingStatus.Cancelled;
         CancelledAt = ToUtc(nowUtc);
+        Version++;
     }
 
     /// <summary>

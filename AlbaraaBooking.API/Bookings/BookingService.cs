@@ -51,17 +51,11 @@ public class BookingService
             return CreateBookingOutcome.Invalid(ex.Message);
         }
 
-        var overlapping = await _repository.GetActiveOverlappingAsync(
-            booking.ResourceId,
-            booking.StartDateTime,
-            booking.EndDateTime,
-            cancellationToken);
-
-        if (overlapping.Count > 0)
+        // Atomic overlap-check-and-insert; a racing caller cannot slip a booking in
+        // between the check and the insert.
+        var added = await _repository.TryAddWithoutOverlapAsync(booking, cancellationToken);
+        if (!added)
             return CreateBookingOutcome.Conflict("The resource is already booked for part of that window.");
-
-        await _repository.AddAsync(booking, cancellationToken);
-        await _repository.SaveChangesAsync(cancellationToken);
 
         return CreateBookingOutcome.Created(booking);
     }

@@ -39,6 +39,10 @@ public class BookingConfiguration : IEntityTypeConfiguration<Booking>
             .HasConversion<string>()
             .HasMaxLength(20);
 
+        // Optimistic concurrency: EF adds Version to the WHERE clause on updates,
+        // so a stale update affects 0 rows and throws DbUpdateConcurrencyException.
+        builder.Property(b => b.Version).IsConcurrencyToken();
+
         // The hot query is "active bookings on a resource in a time range".
         builder.HasIndex(b => new { b.ResourceId, b.StartDateTime });
     }

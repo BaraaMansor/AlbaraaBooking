@@ -14,16 +14,11 @@ public interface IBookingRepository
     Task<PagedResult<Booking>> QueryAsync(BookingQuery query, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Returns the active bookings on a resource whose window overlaps the given one.
-    /// Cancelled bookings are ignored so a freed slot can be rebooked.
+    /// Atomically checks for an overlapping active booking and inserts the new one if
+    /// the slot is free. Runs inside a serializable transaction so two racing callers
+    /// cannot both succeed. Returns false when the slot is already taken.
     /// </summary>
-    Task<IReadOnlyList<Booking>> GetActiveOverlappingAsync(
-        string resourceId,
-        DateTime startDateTime,
-        DateTime endDateTime,
-        CancellationToken cancellationToken = default);
-
-    Task AddAsync(Booking booking, CancellationToken cancellationToken = default);
+    Task<bool> TryAddWithoutOverlapAsync(Booking booking, CancellationToken cancellationToken = default);
 
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }
