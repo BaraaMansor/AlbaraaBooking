@@ -1,12 +1,13 @@
 import { useState } from "react"
 import { CalendarClock } from "lucide-react"
 
+import { BookingsList } from "@/components/BookingsList"
 import { CreateBookingForm } from "@/components/CreateBookingForm"
 import { Toaster } from "@/components/ui/sonner"
 
 function App() {
   const [resourceId, setResourceId] = useState("room-1")
-  const [, setRefreshKey] = useState(0)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   function refresh() {
     setRefreshKey((k) => k + 1)
@@ -26,6 +27,11 @@ function App() {
           resourceId={resourceId}
           onResourceIdChange={setResourceId}
           onCreated={refresh}
+        />
+        <BookingsList
+          resourceId={resourceId}
+          refreshKey={refreshKey}
+          onChanged={refresh}
         />
       </main>
 
